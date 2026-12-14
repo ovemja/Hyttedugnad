@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felles måltid 2. juledag – Sandane 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f7f7f5; min-height: 100vh; padding: 1.5rem 1rem 3rem; }
+  .wrap { max-width: 420px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; color: #111; margin-bottom: 4px; }
+  .sub { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 1.25rem; }
+  .info { background: #fff; border: 1.5px solid #e0e0e0; border-radius: 14px; padding: 1rem 1.1rem; margin-bottom: .75rem; }
+  .irow { display: flex; gap: 10px; font-size: 14px; color: #333; line-height: 1.6; }
+  .irow b { min-width: 70px; color: #8B1E1E; font-weight: 600; }
+  .note { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 10px 14px; margin-bottom: 1.5rem; font-size: 13px; color: #555; line-height: 1.6; }
+  .slabel { font-size: 11px; font-weight: 700; color: #999; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; }
+  .fg { margin-bottom: 1rem; }
+  .fg label { display: block; font-size: 13px; font-weight: 500; color: #555; margin-bottom: 6px; }
+  .fg input { width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 9px; font-size: 15px; background: #fff; outline: none; transition: border-color .15s; }
+  .fg input:focus { border-color: #8B1E1E; }
+  .row2 { display: flex; gap: 10px; }
+  .row2 .fg { flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 7px 12px; border-radius: 20px; border: 1.5px solid #ddd; background: #fff; font-size: 13px; color: #555; cursor: pointer; user-select: none; transition: all .15s; }
+  .chip:hover { border-color: #aaa; }
+  .chip.sel { border-color: #8B1E1E; background: #fdf3f3; color: #8B1E1E; font-weight: 600; }
+  .sbtn { width: 100%; padding: 12px; border-radius: 10px; background: #8B1E1E; border: none; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: .5rem; transition: opacity .15s; }
+  .sbtn:disabled { opacity: .35; cursor: default; }
+  .sbtn:not(:disabled):hover { opacity: .88; }
+  .smsg { display: none; background: #fdf3f3; border: 1px solid #ecc; border-radius: 12px; padding: 1rem 1.25rem; text-align: center; margin-top: 1rem; font-size: 14px; color: #8B1E1E; line-height: 1.6; }
+  .loading { text-align: center; font-size: 13px; color: #aaa; padding: 1rem 0; }
+  hr { border: none; border-top: 1px solid #e8e8e8; margin: 2rem 0; }
+  .ps h3 { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .tot { font-size: 13px; color: #666; margin-bottom: 12px; }
+  .tot b { color: #8B1E1E; }
+  .pr { padding: 10px 0; border-bottom: 1px solid #eee; font-size: 13px; }
+  .pn { color: #111; font-weight: 600; margin-bottom: 3px; }
+  .pc { color: #777; font-size: 12px; margin-bottom: 4px; }
+  .pk { font-size: 12px; color: #888; margin-bottom: 3px; }
+  .ph { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .pp { padding: 3px 10px; border-radius: 20px; font-size: 11px; background: #fdf3f3; color: #8B1E1E; font-weight: 600; }
+  .em { font-size: 13px; color: #aaa; padding: 10px 0; }
+  .footer { margin-top: 2.5rem; text-align: center; font-size: 12px; color: #bbb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Felles måltid 2. juledag</h1>
+  <p class="sub">Meld deg og familien på, så veit vi kor mange vi blir.</p>
+
+  <div class="info">
+    <div class="irow"><b>Dato</b><span>Laurdag 26. desember 2026</span></div>
+    <div class="irow"><b>Tid</b><span>Kl. 16:00</span></div>
+    <div class="irow"><b>Stad</b><span>Solvangåsen 2</span></div>
+  </div>
+
+  <div class="note">Alle tek med ein rett til felles bord. Hugs å skrive allergiar eller andre omsyn i merknadsfeltet.</div>
+
+  <p class="slabel">Påmelding</p>
+
+  <div class="fg"><label for="nm">Namn (familie / hushald)</label><input type="text" id="nm" oninput="chk()"/></div>
+
+  <div class="row2">
+    <div class="fg"><label for="va">Vaksne</label><input type="number" id="va" min="0" value="1" inputmode="numeric" oninput="chk()"/></div>
+    <div class="fg"><label for="ba">Born</label><input type="number" id="ba" min="0" value="0" inputmode="numeric" oninput="chk()"/></div>
+  </div>
+
+  <div class="fg"><label for="re">Kva rett tek de med?</label><input type="text" id="re" placeholder="T.d. ribbe, potetsalat, riskrem" oninput="chk()"/></div>
+
+  <div class="fg"><label for="km">Allergiar / merknad (valfritt)</label><input type="text" id="km" placeholder="T.d. glutenfritt, nøtteallergi"/></div>
+
+  <button class="sbtn" id="sb" onclick="send()" disabled>Meld oss på</button>
+
+  <div class="smsg" id="sm"><p id="st"></p></div>
+  <hr>
+  <div class="ps">
+    <h3>Påmelde</h3>
+    <p class="tot" id="tot"></p>
+    <div id="pl"><p class="loading">Lastar påmeldingar…</p></div>
+  </div>
+  <div class="footer">Felles måltid 2. juledag – Sandane 2026</div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // Same Firebase-prosjekt som dugnadssida
+  const firebaseConfig = {
+    apiKey:            "AIzaSyBLWoP8eOPaFnov6B5NAi3t6CxS_NMzKeE",
+    authDomain:        "dugnad-sandane.firebaseapp.com",
+    projectId:         "dugnad-sandane",
+    storageBucket:     "dugnad-sandane.firebasestorage.app",
+    messagingSenderId: "1095292537360",
+    appId:             "1:1095292537360:web:f970f05585b1c8e2d01895"
+  };
+
+  // Eiga samling, slik at påmeldingane ikkje blandast med dugnaden
+  const SAMLING = "juledag2026";
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  const q = query(collection(db, SAMLING), orderBy("tid", "asc"));
+  onSnapshot(q, snap => render(snap.docs.map(d => d.data())));
+
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  const num = id => Math.max(0, parseInt(document.getElementById(id).value, 10) || 0);
+
+  function render(pp) {
+    const va = pp.reduce((s, p) => s + (p.va || 0), 0);
+    const ba = pp.reduce((s, p) => s + (p.ba || 0), 0);
+    document.getElementById('tot').innerHTML = pp.length
+      ? 'Totalt <b>' + (va + ba) + '</b> personar (' + va + ' vaksne, ' + ba + ' born) frå ' + pp.length + ' påmeldingar'
+      : '';
+    document.getElementById('pl').innerHTML = pp.length
+      ? pp.map(p =>
+          '<div class="pr"><div class="pn">' + esc(p.nm) + '</div>' +
+          '<div class="pc">' + (p.va || 0) + ' vaksne, ' + (p.ba || 0) + ' born</div>' +
+          (p.km ? '<div class="pk">' + esc(p.km) + '</div>' : '') +
+          (p.re ? '<div class="ph"><span class="pp">' + esc(p.re) + '</span></div>' : '') +
+          '</div>'
+        ).join('')
+      : '<p class="em">Ingen påmelde enno.</p>';
+  }
+
+  function chk() {
+    const nm = document.getElementById('nm').value.trim();
+    const re = document.getElementById('re').value.trim();
+    document.getElementById('sb').disabled = !(nm && re && (num('va') + num('ba')) > 0);
+  }
+  window.chk = chk;
+
+  window.send = async () => {
+    const nm = document.getElementById('nm').value.trim();
+    const km = document.getElementById('km').value.trim();
+    const re = document.getElementById('re').value.trim();
+    const va = num('va'), ba = num('ba');
+    if (!nm || !re || va + ba === 0) return;
+    const btn = document.getElementById('sb');
+    btn.disabled = true; btn.textContent = 'Sender…';
+    try {
+      await addDoc(collection(db, SAMLING), { nm, va, ba, re, km, tid: Date.now() });
+      document.getElementById('st').innerHTML = '<strong>' + esc(nm) + '</strong> er påmeld (' + (va + ba) + ' personar) og tek med: ' + esc(re) + '. Takk!';
+      document.getElementById('sm').style.display = 'block';
+      document.getElementById('nm').value = '';
+      document.getElementById('km').value = '';
+      document.getElementById('re').value = '';
+      document.getElementById('va').value = 1;
+      document.getElementById('ba').value = 0;
+    } catch(e) {
+      alert('Noko gjekk gale. Prøv igjen.');
+    }
+    btn.textContent = 'Meld oss på';
+    chk();
+  };
+</script>
+</body>
+</html>
